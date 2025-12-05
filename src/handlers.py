@@ -166,7 +166,7 @@ async def cancel_report(callback: CallbackQuery, state: FSMContext, bot: Bot):
     # формируем «Кто: [Юзернейм]»
     user = callback.from_user
     if user.username:
-        user_display = f"@{user.username}"
+        user_display = f"@{user.username} ({user.full_name or 'Имя не указано'})"
     else:
         user_display = (user.full_name or "Неопознанный робот").strip()
 
