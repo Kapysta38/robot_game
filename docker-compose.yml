@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  robot_game:
+    container_name: robot_game
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DEBUG: "False"
+      BOT_TOKEN: ${BOT_TOKEN}
+      DB_PATH: /app/data/db.sqlite3
+    volumes:
+      - /home/github/robot_game_data:/app/data
