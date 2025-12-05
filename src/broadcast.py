@@ -34,8 +34,9 @@ async def broadcast_cancel(
     user_display: str,
     name: str,
     reason: str,
+    exclude_chat_id: int | None = None,
 ):
-    """Рассылка подозрения при отмене репорта."""
+    """Рассылка подозрения при отмене репорта (кроме отменившего)."""
     await asyncio.sleep(5)  # задержка по ТЗ
 
     reason_line = (
@@ -52,6 +53,10 @@ async def broadcast_cancel(
     )
 
     for chat_id in get_subscribers():
+        # 🔴 НЕ рассылаем тому, кто сам отменил донос
+        if exclude_chat_id is not None and chat_id == exclude_chat_id:
+            continue
+
         try:
             await bot.send_message(chat_id, text)
         except TelegramForbiddenError:
